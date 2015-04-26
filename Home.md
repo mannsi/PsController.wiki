@@ -44,9 +44,9 @@ Calling without parameters returns if the devices outputs are on. Calling with t
 
 ### Device detected
 
-Calling without parameters returns if a device is detected at all. 
+Calling without parameters returns if a device is detected at all and if there are any possible authentication issues 
 
 `curl "localhost:8080/device_connected"`
 
-1
+{"connected": 1, "authentication_error": 0}
 
