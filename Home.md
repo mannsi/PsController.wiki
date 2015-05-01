@@ -4,49 +4,32 @@
 
 Using the local web API you can control the DPS201 any which way you like. Below are the available operations and examples.
 
-### All values
+### All device values
+**Get:**  `curl "localhost:8080/all_values"`
 
-A single call will return all the values available from the device. 
+```json
+{
+    "current_limit_mA": 500.0,
+    "output_current_mA": 480.0,
+    "target_voltage_V": 2.0,
+    "output_voltage_V": 2.0,
+    "output_on": 1,
+    "connected": 1,
+    "authentication_error": 0
+}
+```
 
-`curl "localhost:8080/all_values"`
+### Voltage (V)
+**Get:**  `curl "localhost:8080/voltage"`
 
-{"current_limit_mA": 20.0, "output_voltage_V": 2.0, "target_voltage_V": 2.0, "output_on": 1, "connected": 1, "output_current_mA": 7.0}
+**Set:**  `curl --data "target_voltage_V=3" "localhost:8080/voltage"` 
 
-### Voltage
+### Current (mA)
+**Get:**  `curl "localhost:8080/current"`
 
-Calling without parameters returns the output voltage of the device in [V]. Calling with the parameter 'target_voltage_V' sets the devices target voltage. 
-
-`curl "localhost:8080/voltage"`
-
-2.0
-
-`curl "localhost:8080/voltage?target_voltage_V=3"` 
-
-### Current
-
-Calling without parameters returns the output current of the device in [mA]. Calling with the parameter 'current_limit_mA' sets the devices current limit. 
-
-`curl "localhost:8080/current"`
-
-19.0
-
-`curl "localhost:8080/current?current_limit_mA=100"`
+**Set:**  `curl --data "current_limit_mA=500" "localhost:8080/current"` 
 
 ### Output on
+**Get:**  `curl "localhost:8080/output_on"`
 
-Calling without parameters returns if the devices outputs are on. Calling with the parameter 'on' sets the output switch to on or off
-
-`curl "localhost:8080/output_on"`
-
-1
-
-`curl "localhost:8080/output_on?on=0"`
-
-### Device detected
-
-Calling without parameters returns if a device is detected at all and if there are any possible authentication issues 
-
-`curl "localhost:8080/device_connected"`
-
-{"connected": 1, "authentication_error": 0}
-
+**Set:**  `curl --data "on=0" "localhost:8080/output_on"` 
